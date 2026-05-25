@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Dine — Order &amp; Transaction Summary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    .sort-icons { display: inline-flex; flex-direction: column; line-height: 0.5; margin-left: 4px; color: #9ca3af; }
+    .sort-icons span { font-size: 9px; }
+    /* Hide native calendar icon on date inputs (we use our own) */
+    input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+  <div class="flex min-h-screen">
+
+    <!-- ============== SIDEBAR ============== -->
+    <aside class="hidden md:flex w-64 shrink-0 flex-col bg-white border-r border-gray-200">
+      <!-- Logo -->
+      <div class="h-16 px-6 flex items-center border-b border-gray-100">
+        <div class="leading-none">
+          <span class="text-2xl font-extrabold text-brand-600">network</span><span class="text-2xl font-extrabold text-brand-600">&gt;</span>
+          <div class="text-xs text-gray-500 -mt-0.5 ml-0.5 tracking-wide">dine</div>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 text-sm">
+        <!-- Overview -->
+        <div class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">Overview</div>
+        <ul class="mt-2 space-y-1">
+          <li>
+            <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10H12V2Z"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center justify-between gap-3 rounded-md px-3 py-2 bg-brand-50 text-brand-700 border-l-2 border-brand-500">
+              <span class="flex items-center gap-3">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-6"/></svg>
+                <span class="font-medium">Reports</span>
+              </span>
+              <svg class="w-3.5 h-3.5 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Management -->
+        <div class="mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">Management</div>
+        <ul class="mt-2 space-y-1">
+          <li><a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4z"/><path d="M4 12h16v8H4z"/><path d="M8 16h4"/></svg>
+            <span>Menu Builder</span>
+          </a></li>
+          <li><a href="#" class="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span>Operations</span>
+            </span>
+            <svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+          </a></li>
+          <li><a href="#" class="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.5"/><circle cx="18" cy="21" r="1.5"/><path d="M3 4h2l2.5 12h11l2-8H6"/></svg>
+              <span>Orders</span>
+            </span>
+            <svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+          </a></li>
+          <li><a href="#" class="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              <span>Guest Directory</span>
+            </span>
+            <svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+          </a></li>
+        </ul>
+
+        <!-- Configuration -->
+        <div class="mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">Configuration</div>
+        <ul class="mt-2 space-y-1">
+          <li><a href="#" class="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+              <span>Settings</span>
+            </span>
+            <svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+          </a></li>
+        </ul>
+
+        <!-- Connections -->
+        <div class="mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">Connections</div>
+        <ul class="mt-2 space-y-1">
+          <li><a href="#" class="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+              <span>Integrations</span>
+            </span>
+            <svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+          </a></li>
+        </ul>
+      </nav>
+
+      <!-- Account card -->
+      <div class="p-3">
+        <button class="w-full flex items-center justify-between gap-3 rounded-xl bg-gray-900 text-white px-3 py-2.5 hover:bg-gray-800">
+          <span class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-gray-500 to-gray-700 flex items-center justify-center text-xs">
+              <svg class="w-4 h-4 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+            </span>
+            <span class="text-left leading-tight">
+              <span class="block text-[10px] text-brand-300">roots</span>
+              <span class="block text-sm font-medium">Roots</span>
+            </span>
+          </span>
+          <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="px-6 py-3 border-t border-gray-100">
+        <a href="#" class="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg>
+          <span>Help &amp; Support</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============== MAIN ============== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top bar -->
+      <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6">
+        <div class="flex items-center gap-2">
+          <button class="p-2 rounded-md hover:bg-gray-100 text-gray-500" aria-label="Toggle sidebar">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+          <button class="p-2 rounded-md hover:bg-gray-100 text-gray-500" aria-label="Toggle theme">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-full pl-2 pr-3 py-1">
+            <svg class="w-3.5 h-3.5 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+            <span class="font-medium">POS Synced</span>
+            <span class="text-gray-300">|</span>
+            <span id="syncedAt">May 19, 2:01 AM</span>
+          </div>
+          <button class="p-1 rounded-full hover:bg-gray-100" aria-label="Account">
+            <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+              <svg class="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
+        <!-- Title row -->
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h1 class="text-3xl font-extrabold tracking-tight">Order &amp; Transaction Summary</h1>
+            <p class="text-gray-500 mt-1">Detailed financial truth source for every order and payment.</p>
+          </div>
+          <button id="exportBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-200 text-brand-700 bg-white hover:bg-brand-50 font-medium">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Export
+          </button>
+        </div>
+
+        <!-- Date range -->
+        <div class="mt-6 bg-white border border-gray-200 rounded-xl p-4">
+          <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-md px-3 py-2 w-fit text-sm">
+            <input id="dateFrom" type="date" class="bg-transparent outline-none" />
+            <span class="text-gray-400">-</span>
+            <input id="dateTo" type="date" class="bg-transparent outline-none" />
+            <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Total Orders -->
+          <div class="bg-white rounded-xl border border-gray-200 border-b-4 border-b-yellow-400 p-5">
+            <div class="flex items-start justify-between">
+              <span class="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">Total Orders</span>
+              <span class="w-9 h-9 rounded-lg bg-yellow-50 flex items-center justify-center text-yellow-600">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </span>
+            </div>
+            <div id="statTotalOrders" class="mt-4 text-3xl font-extrabold">0</div>
+            <div class="mt-1 text-xs text-gray-500">Completed Transactions</div>
+          </div>
+          <!-- Gross Sales -->
+          <div class="bg-white rounded-xl border border-gray-200 border-b-4 border-b-emerald-500 p-5">
+            <div class="flex items-start justify-between">
+              <span class="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">Gross Sales</span>
+              <span class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+            </div>
+            <div id="statGrossSales" class="mt-4 text-3xl font-extrabold text-emerald-600">฿ 0.00</div>
+            <div class="mt-1 text-xs text-gray-500">Before Discounts</div>
+          </div>
+          <!-- Paid Amount -->
+          <div class="bg-white rounded-xl border border-gray-200 border-b-4 border-b-gray-400 p-5">
+            <div class="flex items-start justify-between">
+              <span class="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">Paid Amount</span>
+              <span class="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </span>
+            </div>
+            <div id="statPaidAmount" class="mt-4 text-3xl font-extrabold">฿ 0.00</div>
+            <div class="mt-1 text-xs text-gray-500">Collected Payments</div>
+          </div>
+          <!-- Outstanding -->
+          <div class="bg-white rounded-xl border border-gray-200 border-b-4 border-b-red-500 p-5">
+            <div class="flex items-start justify-between">
+              <span class="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">Outstanding</span>
+              <span class="w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center text-red-600">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 3.86 1.4 0L21 19a2 2 0 0 1-1.7 3H4.7A2 2 0 0 1 3 19L10.3 3.86Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              </span>
+            </div>
+            <div id="statOutstanding" class="mt-4 text-3xl font-extrabold text-red-600">฿ 0.00</div>
+            <div class="mt-1 text-xs text-gray-500">Pending Collection</div>
+          </div>
+          <!-- Voided -->
+          <div class="bg-white rounded-xl border border-gray-200 border-b-4 border-b-red-500 p-5">
+            <div class="flex items-start justify-between">
+              <span class="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">Voided Orders</span>
+              <span class="w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center text-red-600">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></svg>
+              </span>
+            </div>
+            <div id="statVoided" class="mt-4 text-3xl font-extrabold">0</div>
+            <div class="mt-1 text-xs text-gray-500">Cancelled or Removed</div>
+          </div>
+        </div>
+
+        <!-- Table block -->
+        <div class="mt-6 bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="flex items-center justify-end px-4 py-3 border-b border-gray-100">
+            <div class="relative">
+              <select id="paymentStatusFilter" class="appearance-none pr-8 pl-3 py-2 text-sm border border-gray-200 rounded-md bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-200">
+                <option value="">Select Payment Status</option>
+                <option value="paid">Paid</option>
+                <option value="partial">Partial</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="void">Void</option>
+              </select>
+              <svg class="w-4 h-4 absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-gray-600 bg-gray-50/60 border-b border-gray-100">
+                  <th data-sort="orderId" class="px-4 py-3 font-semibold cursor-pointer select-none">Order ID<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                  <th data-sort="dateTime" class="px-4 py-3 font-semibold cursor-pointer select-none">Date &amp; Time<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                  <th data-sort="totalAmount" class="px-4 py-3 font-semibold cursor-pointer select-none">Total Amount<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                  <th data-sort="paidAmount" class="px-4 py-3 font-semibold cursor-pointer select-none">Paid Amount<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                  <th data-sort="outstanding" class="px-4 py-3 font-semibold cursor-pointer select-none">Outstanding<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                  <th data-sort="paymentStatus" class="px-4 py-3 font-semibold cursor-pointer select-none">Payment Status<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                  <th data-sort="method" class="px-4 py-3 font-semibold cursor-pointer select-none">Method<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                  <th data-sort="source" class="px-4 py-3 font-semibold cursor-pointer select-none">Source<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                  <th data-sort="payers" class="px-4 py-3 font-semibold cursor-pointer select-none">Payers<span class="sort-icons"><span>▲</span><span>▼</span></span></th>
+                </tr>
+              </thead>
+              <tbody id="txBody">
+                <tr>
+                  <td colspan="9" class="px-4 py-16 text-center text-gray-500">No transactions found for the selected filters.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const CURRENCY_SYMBOL_FALLBACK = '฿';
+    let state = {
+      currency: CURRENCY_SYMBOL_FALLBACK,
+      transactions: [],
+      summary: null,
+      sortKey: null,
+      sortDir: 'asc',
+      paymentStatus: '',
+    };
+
+    function formatMoney(value) {
+      const n = Number(value || 0);
+      return `${state.currency} ${n.toFixed(2)}`;
+    }
+
+    function statusBadge(status) {
+      const map = {
+        paid: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        partial: 'bg-amber-50 text-amber-700 border-amber-200',
+        unpaid: 'bg-red-50 text-red-700 border-red-200',
+        void: 'bg-gray-100 text-gray-600 border-gray-200',
+      };
+      const cls = map[status] || 'bg-gray-100 text-gray-600 border-gray-200';
+      const label = status ? status.charAt(0).toUpperCase() + status.slice(1) : '—';
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border ${cls}">${label}</span>`;
+    }
+
+    function renderSummary(s) {
+      if (!s) return;
+      state.currency = s.currencySymbol || CURRENCY_SYMBOL_FALLBACK;
+      document.getElementById('statTotalOrders').textContent = String(s.totalOrders ?? 0);
+      document.getElementById('statGrossSales').textContent = formatMoney(s.grossSales);
+      document.getElementById('statPaidAmount').textContent = formatMoney(s.paidAmount);
+      document.getElementById('statOutstanding').textContent = formatMoney(s.outstanding);
+      document.getElementById('statVoided').textContent = String(s.voidedOrders ?? 0);
+    }
+
+    function renderRows() {
+      const tbody = document.getElementById('txBody');
+      let rows = [...state.transactions];
+
+      if (state.paymentStatus) {
+        rows = rows.filter(r => (r.paymentStatus || '').toLowerCase() === state.paymentStatus);
+      }
+
+      if (state.sortKey) {
+        rows.sort((a, b) => {
+          const av = a[state.sortKey];
+          const bv = b[state.sortKey];
+          if (av == null) return 1;
+          if (bv == null) return -1;
+          const dir = state.sortDir === 'asc' ? 1 : -1;
+          if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+          return String(av).localeCompare(String(bv)) * dir;
+        });
+      }
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-16 text-center text-gray-500">No transactions found for the selected filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr class="border-b border-gray-50 hover:bg-gray-50/60">
+          <td class="px-4 py-3 font-medium text-gray-900">${r.orderId ?? '—'}</td>
+          <td class="px-4 py-3 text-gray-600">${r.dateTime ?? '—'}</td>
+          <td class="px-4 py-3">${formatMoney(r.totalAmount)}</td>
+          <td class="px-4 py-3">${formatMoney(r.paidAmount)}</td>
+          <td class="px-4 py-3">${formatMoney(r.outstanding)}</td>
+          <td class="px-4 py-3">${statusBadge(r.paymentStatus)}</td>
+          <td class="px-4 py-3 text-gray-600">${r.method ?? '—'}</td>
+          <td class="px-4 py-3 text-gray-600">${r.source ?? '—'}</td>
+          <td class="px-4 py-3 text-gray-600">${r.payers ?? '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCsv() {
+      const headers = ['Order ID','Date & Time','Total Amount','Paid Amount','Outstanding','Payment Status','Method','Source','Payers'];
+      const lines = [headers.join(',')];
+      state.transactions.forEach(r => {
+        lines.push([r.orderId, r.dateTime, r.totalAmount, r.paidAmount, r.outstanding, r.paymentStatus, r.method, r.source, r.payers]
+          .map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'transactions.csv'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('data/transactions.json', { cache: 'no-store' });
+        const data = await res.json();
+        state.transactions = data.transactions || [];
+        state.summary = data.summary || null;
+        renderSummary(state.summary);
+        renderRows();
+      } catch (e) {
+        console.error('Failed to load mock API:', e);
+        renderRows();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Default date range = today
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('dateFrom').value = today;
+      document.getElementById('dateTo').value = today;
+
+      document.getElementById('paymentStatusFilter').addEventListener('change', e => {
+        state.paymentStatus = e.target.value;
+        renderRows();
+      });
+
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = 'asc';
+          }
+          renderRows();
+        });
+      });
+
+      document.getElementById('exportBtn').addEventListener('click', exportCsv);
+
+      loadData();
+    });
+  </script>
+</body>
+</html>

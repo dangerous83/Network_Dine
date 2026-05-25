@@ -1,0 +1,11 @@
+{
+  "summary": {
+    "totalOrders": 0,
+    "grossSales": 0,
+    "paidAmount": 0,
+    "outstanding": 0,
+    "voidedOrders": 0,
+    "currencySymbol": "฿"
+  },
+  "transactions": []
+}
