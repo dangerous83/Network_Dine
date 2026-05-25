@@ -1,11 +1,89 @@
 {
   "summary": {
-    "totalOrders": 0,
-    "grossSales": 0,
-    "paidAmount": 0,
-    "outstanding": 0,
-    "voidedOrders": 0,
+    "totalOrders": 6,
+    "grossSales": 4820.50,
+    "paidAmount": 4120.50,
+    "outstanding": 700.00,
+    "voidedOrders": 1,
     "currencySymbol": "฿"
   },
-  "transactions": []
+  "transactions": [
+    {
+      "orderId": "ORD-1042",
+      "dateTime": "2026-05-23 19:42",
+      "totalAmount": 1250.00,
+      "paidAmount": 1250.00,
+      "outstanding": 0,
+      "paymentStatus": "paid",
+      "method": "Credit Card",
+      "source": "Dine-in",
+      "payers": "Aria K."
+    },
+    {
+      "orderId": "ORD-1043",
+      "dateTime": "2026-05-23 20:05",
+      "totalAmount": 480.00,
+      "paidAmount": 480.00,
+      "outstanding": 0,
+      "paymentStatus": "paid",
+      "method": "QR Pay",
+      "source": "Takeaway",
+      "payers": "Walk-in"
+    },
+    {
+      "orderId": "ORD-1044",
+      "dateTime": "2026-05-23 20:18",
+      "totalAmount": 980.50,
+      "paidAmount": 480.50,
+      "outstanding": 500.00,
+      "paymentStatus": "partial",
+      "method": "Cash + Card",
+      "source": "Dine-in",
+      "payers": "Marco P., Ines D."
+    },
+    {
+      "orderId": "ORD-1045",
+      "dateTime": "2026-05-23 20:33",
+      "totalAmount": 320.00,
+      "paidAmount": 320.00,
+      "outstanding": 0,
+      "paymentStatus": "paid",
+      "method": "Cash",
+      "source": "Dine-in",
+      "payers": "Walk-in"
+    },
+    {
+      "orderId": "ORD-1046",
+      "dateTime": "2026-05-23 20:51",
+      "totalAmount": 200.00,
+      "paidAmount": 0,
+      "outstanding": 200.00,
+      "paymentStatus": "unpaid",
+      "method": "—",
+      "source": "Delivery",
+      "payers": "Sana L."
+    },
+    {
+      "orderId": "ORD-1047",
+      "dateTime": "2026-05-23 21:10",
+      "totalAmount": 1590.00,
+      "paidAmount": 1590.00,
+      "outstanding": 0,
+      "paymentStatus": "paid",
+      "method": "Credit Card",
+      "source": "Dine-in",
+      "payers": "Corporate — Acme Co."
+    },
+    {
+      "orderId": "ORD-1048",
+      "dateTime": "2026-05-23 21:24",
+      "totalAmount": 450.00,
+      "paidAmount": 0,
+      "outstanding": 0,
+      "paymentStatus": "void",
+      "method": "—",
+      "source": "Dine-in",
+      "payers": "—"
+    }
+  ]
 }
